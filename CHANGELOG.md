@@ -1,3 +1,6 @@
+# 0.0.213 (Dec 1, 2026)
+* `nullstone run` on a Lambda app now invokes the alias that receives traffic when the app module reports one (for example, with SnapStart enabled), so the run executes the same version as live traffic. Apps without an alias are invoked as before.
+
 # 0.0.212 (Nov 27, 2026)
 * `nullstone iac test` now reads `dockerfile` under `build.nullstone` as relative to `docker_context`, like docker compose: `docker_context: web` with `dockerfile: Dockerfile` builds `web/Dockerfile`. A `dockerfile` may sit beside its context (`../Dockerfile`) as long as the resolved path stays inside the repository; `docker_context` itself must stay inside the repository. With the defaults (`.` and `Dockerfile`) nothing changes.
 

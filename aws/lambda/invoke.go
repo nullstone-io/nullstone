@@ -60,13 +60,7 @@ func Invoke(ctx context.Context, osWriters logging.OsWriters, infra Outputs, opt
 		o.Retryer = aws.NopRetryer{}
 	})
 
-	out, err := lambdaClient.Invoke(ctx, &lambda.InvokeInput{
-		FunctionName:   aws.String(infra.LambdaName),
-		InvocationType: types.InvocationTypeRequestResponse,
-		LogType:        types.LogTypeTail,
-		ClientContext:  clientContext,
-		Payload:        payload,
-	})
+	out, err := lambdaClient.Invoke(ctx, createInvokeInput(infra, payload, clientContext))
 	if err != nil {
 		return fmt.Errorf("error invoking function: %w", err)
 	}
@@ -85,6 +79,23 @@ func Invoke(ctx context.Context, osWriters logging.OsWriters, infra Outputs, opt
 	writePayload(stdout, out.Payload, false)
 	fmt.Fprintln(stderr, "Function invocation completed successfully")
 	return nil
+}
+
+// createInvokeInput builds a synchronous invocation of the function
+// When the app serves traffic through an alias, we invoke that alias so the run executes the same version as live traffic
+// Without a qualifier, lambda invokes $LATEST, which can hold code that was never promoted to the alias
+func createInvokeInput(infra Outputs, payload []byte, clientContext *string) *lambda.InvokeInput {
+	input := &lambda.InvokeInput{
+		FunctionName:   aws.String(infra.LambdaName),
+		InvocationType: types.InvocationTypeRequestResponse,
+		LogType:        types.LogTypeTail,
+		ClientContext:  clientContext,
+		Payload:        payload,
+	}
+	if infra.LambdaAlias != "" {
+		input.Qualifier = aws.String(infra.LambdaAlias)
+	}
+	return input
 }
 
 func normalizePayload(payload []byte) ([]byte, error) {
