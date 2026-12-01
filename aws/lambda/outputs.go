@@ -8,10 +8,12 @@ import (
 )
 
 type Outputs struct {
-	Region     string            `ns:"region"`
-	LambdaArn  string            `ns:"lambda_arn"`
-	LambdaName string            `ns:"lambda_name"`
-	Runner     nsaws.IamIdentity `ns:"deployer,optional"`
+	Region     string `ns:"region"`
+	LambdaArn  string `ns:"lambda_arn"`
+	LambdaName string `ns:"lambda_name"`
+	// LambdaAlias is the alias that receives traffic; it is empty when the function is invoked directly
+	LambdaAlias string            `ns:"lambda_alias,optional"`
+	Runner      nsaws.IamIdentity `ns:"deployer,optional"`
 }
 
 func (o *Outputs) InitializeCreds(source outputs.RetrieverSource, ws *nstypes.Workspace) {

@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/aws/aws-sdk-go-v2/aws"
+	"github.com/aws/aws-sdk-go-v2/service/lambda/types"
 	"github.com/nullstone-io/deployment-sdk/app"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
@@ -149,4 +151,39 @@ func TestEmitLogs(t *testing.T) {
 func encodeLog(contents string) *string {
 	encoded := base64.StdEncoding.EncodeToString([]byte(contents))
 	return &encoded
+}
+
+func TestCreateInvokeInput(t *testing.T) {
+	tests := []struct {
+		name          string
+		infra         Outputs
+		wantQualifier *string
+	}{
+		{
+			name:          "no alias invokes the function directly",
+			infra:         Outputs{LambdaName: "my-fn"},
+			wantQualifier: nil,
+		},
+		{
+			name:          "alias is used as the qualifier",
+			infra:         Outputs{LambdaName: "my-fn", LambdaAlias: "live"},
+			wantQualifier: aws.String("live"),
+		},
+	}
+
+	for _, test := range tests {
+		t.Run(test.name, func(t *testing.T) {
+			payload := []byte(`{"name":"world"}`)
+			clientContext := aws.String("ctx")
+
+			got := createInvokeInput(test.infra, payload, clientContext)
+
+			assert.Equal(t, "my-fn", aws.ToString(got.FunctionName))
+			assert.Equal(t, test.wantQualifier, got.Qualifier)
+			assert.Equal(t, types.InvocationTypeRequestResponse, got.InvocationType)
+			assert.Equal(t, types.LogTypeTail, got.LogType)
+			assert.Equal(t, clientContext, got.ClientContext)
+			assert.Equal(t, payload, got.Payload)
+		})
+	}
 }
