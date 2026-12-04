@@ -372,8 +372,8 @@ github.com/monochromegane/go-gitignore v0.0.0-20200626010858-205db1a8cc00 h1:n6/
 github.com/monochromegane/go-gitignore v0.0.0-20200626010858-205db1a8cc00/go.mod h1:Pm3mSP3c5uWn86xMLZ5Sa7JB9GsEZySvHYXCTK4E9q4=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq1c1nUAm88MOHcQC9l5mIlSMApZMrHA=
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
-github.com/nullstone-io/deployment-sdk v0.0.0-20261202005631-e34251848a46 h1:TgyxHM5QYMND9wjXn774XYzy9MEoHYJVJasGx6btiGc=
-github.com/nullstone-io/deployment-sdk v0.0.0-20261202005631-e34251848a46/go.mod h1:lYAYG4ogWc6yTd6BftknljeIo5+Tq0k2BUfiOwtq38Q=
+github.com/nullstone-io/deployment-sdk v0.0.0-20261204152851-3a908f98282b h1:o3MB02txeZsd9l6LYQZSkcwqbUbV8LSoZygRadwbnhE=
+github.com/nullstone-io/deployment-sdk v0.0.0-20261204152851-3a908f98282b/go.mod h1:lYAYG4ogWc6yTd6BftknljeIo5+Tq0k2BUfiOwtq38Q=
 github.com/nullstone-io/iac v0.0.0-20261125223052-9e3d1a090b93 h1:3XPBgBgI9c/Hq4dPbh1eLjr5IJpnBlH6CfuighMRpU8=
 github.com/nullstone-io/iac v0.0.0-20261125223052-9e3d1a090b93/go.mod h1:HxM4Xls3G0lJBApvDIgHZWNsW7GK/KWK+89pia8Ku3k=
 github.com/nullstone-io/module v0.3.1 h1:w65+1+1HfGSoUwNj3V+j4IuN/GOeuR1AKJqEoLPCVgQ=
