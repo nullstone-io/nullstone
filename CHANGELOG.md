@@ -1,4 +1,4 @@
-# 0.0.214 (Dec 1, 2026)
+# 0.0.214 (Dec 4, 2026)
 * `nullstone deploy` on a zip-packaged Lambda app now rolls out through the alias that receives traffic when the app module reports one (for example, with SnapStart enabled): it publishes a new version, waits for it to be ready, moves the alias, and removes old versions. Apps without an alias deploy as before.
 
 # 0.0.213 (Dec 1, 2026)
