@@ -145,17 +145,7 @@ func setEnvApps(ctx context.Context, cfg api.Config, stackName, envName string, 
 		return fmt.Errorf("error listing apps: %w", err)
 	}
 
-	// TEMPORARY: a server that still keeps a preview environment's apps as a list (see envs_apps_legacy.go)
-	followsTriggers, err := envFollowsTriggers(ctx, &client, stack.Id, env.Id)
-	if err != nil {
-		return fmt.Errorf("error reading what environment %q follows: %w", env.Name, err)
-	}
-	var matched []types.Application
-	if followsTriggers {
-		matched, err = update.apply(ctx, &client, *stack, *env, apps)
-	} else {
-		matched, err = setLegacyEnvApps(ctx, &client, *stack, *env, apps, update)
-	}
+	matched, err := update.apply(ctx, &client, *stack, *env, apps)
 	if err != nil {
 		return err
 	}
