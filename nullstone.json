@@ -1,26 +1,26 @@
 {
-    "version": "0.0.213",
+    "version": "0.0.214",
     "architecture": {
         "32bit": {
-            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.213/nullstone_0.0.213_windows_386.tar.gz",
+            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.214/nullstone_0.0.214_windows_386.tar.gz",
             "bin": [
                 "nullstone.exe"
             ],
-            "hash": "e8649f73b71c25ae8def32dd5b92e955563d8ac6fe9823ce8a440d48112fa2a8"
+            "hash": "3b4929886e55096cd22860860d7eac41a5deaf83facc2b0e9f690353197606a3"
         },
         "64bit": {
-            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.213/nullstone_0.0.213_windows_amd64.tar.gz",
+            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.214/nullstone_0.0.214_windows_amd64.tar.gz",
             "bin": [
                 "nullstone.exe"
             ],
-            "hash": "872d966fe0d3e38645d200fa65d53963a8be39d4aa445d67066036e0495e3e3c"
+            "hash": "ebdeb42b9273b7ef67b7268eb425ad6db746d4bd19b767342f3b972d153a6ea3"
         },
         "arm64": {
-            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.213/nullstone_0.0.213_windows_arm64.tar.gz",
+            "url": "https://github.com/nullstone-io/nullstone/releases/download/v0.0.214/nullstone_0.0.214_windows_arm64.tar.gz",
             "bin": [
                 "nullstone.exe"
             ],
-            "hash": "0e46715e8d1c60bf17395edc3f62a4f0f3ccfb2d9011b02d046f188ba9fad884"
+            "hash": "b0b39efbcee563a9cef84ef400fba487be4f6f5d9f0a560e1c1d516c8afd1dde"
         }
     },
     "homepage": "https://nullstone.io",
