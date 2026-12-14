@@ -1,3 +1,6 @@
+# 0.0.215 (Dec 14, 2026)
+* `nullstone modules publish` and `nullstone workspaces select` are faster for modules with many versions. To find a module version, the CLI now lists versions without their manifests, then fetches only the version it needs.
+
 # 0.0.214 (Dec 7, 2026)
 * `nullstone deploy` on a zip-packaged Lambda app now rolls out through the alias that receives traffic when the app module reports one (for example, with SnapStart enabled): it publishes a new version, waits for it to be ready, moves the alias, and removes old versions. Apps without an alias deploy as before.
 * Removed the fallback in `nullstone envs apps set` for servers that had not yet moved preview environments to the new model. The move is complete, so the command works the same and makes one less request.
