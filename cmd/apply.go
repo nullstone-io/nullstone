@@ -51,6 +51,12 @@ var Apply = func() *cli.Command {
 				Name:  "if",
 				Usage: "Only create the run when the condition is met. Supported: `any-changes` (skip if there are no unapplied workspace changes).",
 			},
+			&cli.StringFlag{
+				Name: "version",
+				Usage: "Roll out this app artifact version in the same apply (application blocks only). " +
+					"The run records the deploy without a build or a separate deploy. " +
+					"Use it when an infrastructure change and a new image must land together, for example a task definition change that needs an image built for a different CPU architecture.",
+			},
 		},
 		Action: func(c *cli.Context) error {
 			varFlags := c.StringSlice("var")
@@ -66,6 +72,10 @@ var Apply = func() *cli.Command {
 			if c.IsSet("auto-approve") {
 				val := c.Bool("auto-approve")
 				autoApprove = &val
+			}
+			var appVersion *string
+			if v := c.String("version"); v != "" {
+				appVersion = &v
 			}
 			logger := log.New(os.Stderr, "", 0)
 
@@ -105,6 +115,7 @@ var Apply = func() *cli.Command {
 					BlockType:  types.BlockType(block.Type),
 					StreamLogs: c.IsSet("wait"),
 					Condition:  condition,
+					AppVersion: appVersion,
 				}
 				if err := PerformRun(ctx, cfg, logger, input); err != nil {
 					// Map run errors to specific exit codes
