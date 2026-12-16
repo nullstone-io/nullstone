@@ -25,6 +25,9 @@ type PerformRunInput struct {
 	// Condition is an optional server-side condition for creating the run.
 	// "" = always create. "any-changes" = skip when no unapplied workspace changes exist.
 	Condition string
+	// AppVersion forces an app artifact version onto the run (application blocks only).
+	// The server records a deploy with this version without a build or a separate deploy workflow.
+	AppVersion *string
 }
 
 func PerformRun(ctx context.Context, cfg api.Config, logger *log.Logger, input PerformRunInput) error {
@@ -33,7 +36,7 @@ func PerformRun(ctx context.Context, cfg api.Config, logger *log.Logger, input P
 	defer logger.SetPrefix("")
 
 	latestUpdateAt := time.Now().Add(time.Second)
-	result, err := api_runs.Create(ctx, cfg, input.Workspace, input.CommitSha, input.IsApproved, latestUpdateAt, input.IsDestroy, "", nil, input.Condition)
+	result, err := api_runs.Create(ctx, cfg, input.Workspace, input.CommitSha, input.IsApproved, latestUpdateAt, input.IsDestroy, "", input.AppVersion, input.Condition)
 	if err != nil {
 		return fmt.Errorf("error creating run: %w", err)
 	} else if result == nil {

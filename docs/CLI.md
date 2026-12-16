@@ -29,6 +29,7 @@ $ nullstone apply [--stack=<stack-name>] --block=<block-name> --env=<env-name> [
 | `--module-version` | The version of the module to apply. When used with `--publish`, this specifies the version to publish (supports semver, `next-patch`, and `next-build`). |  |
 | `--publish` | Package and publish the module in the current directory before running the apply. Uses `next-build` for the version by default, or the value of `--module-version` if specified. |  |
 | `--if` | Only create the run when the condition is met. Supported: `any-changes` (skip if there are no unapplied workspace changes). |  |
+| `--version` | Roll out this app artifact version in the same apply (application blocks only). The run records the deploy without a build or a separate deploy. Use it when an infrastructure change and a new image must land together, for example a task definition change that needs an image built for a different CPU architecture. |  |
 
 
 ## apps list
