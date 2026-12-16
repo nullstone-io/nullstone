@@ -169,6 +169,7 @@ func (m *moduleSurvey) Ask(cfg api.Config, defaults *types.ModuleManifest) (*typ
 	allProviderTypes := []string{
 		"aws",
 		"gcp",
+		"azure",
 	}
 	defaultProviderTypes := make([]string, 0)
 	for _, cur := range manifest.ProviderTypes {

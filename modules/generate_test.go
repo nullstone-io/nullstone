@@ -15,6 +15,7 @@ func TestGenerate_TagLocals(t *testing.T) {
 	const (
 		awsTags   = "  tags          = data.ns_workspace.this.aws_tags\n"
 		gcpLabels = "  labels        = data.ns_workspace.this.gcp_labels\n"
+		azureTags = "  azure_tags    = data.ns_workspace.this.azure_tags\n"
 		k8sLabels = "  k8s_labels    = data.ns_workspace.this.k8s_labels\n"
 	)
 
@@ -26,6 +27,11 @@ func TestGenerate_TagLocals(t *testing.T) {
 	}{
 		{name: "aws", providerTypes: []string{"aws"}, platform: "ecs", want: awsTags},
 		{name: "gcp", providerTypes: []string{"gcp"}, platform: "cloudrun", want: gcpLabels},
+		{name: "azure", providerTypes: []string{"azure"}, platform: "container-app", want: azureTags},
+		{name: "k8s on azure", providerTypes: []string{"azure"}, platform: "k8s", want: azureTags + k8sLabels},
+		{name: "gcp and azure", providerTypes: []string{"gcp", "azure"}, platform: "postgres", want: gcpLabels + azureTags},
+		{name: "aws and azure", providerTypes: []string{"azure", "aws"}, platform: "postgres", want: awsTags + azureTags},
+		{name: "k8s on every cloud", providerTypes: []string{"aws", "gcp", "azure"}, platform: "k8s", want: awsTags + gcpLabels + azureTags + k8sLabels},
 		{name: "k8s on aws", providerTypes: []string{"aws"}, platform: "k8s", want: awsTags + k8sLabels},
 		{name: "k8s on gcp", providerTypes: []string{"gcp"}, platform: "k8s", want: gcpLabels + k8sLabels},
 		{name: "k8s without provider", platform: "k8s", want: k8sLabels},
@@ -62,7 +68,7 @@ func TestGenerate_NoDeprecatedTags(t *testing.T) {
 			t.Chdir(t.TempDir())
 			require.NoError(t, Generate(&types.ModuleManifest{
 				Category:      category,
-				ProviderTypes: []string{"aws", "gcp"},
+				ProviderTypes: []string{"aws", "gcp", "azure"},
 				Platform:      "k8s",
 			}))
 

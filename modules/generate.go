@@ -72,6 +72,9 @@ func tagLocals(manifest *types.ModuleManifest) string {
 	if slices.Contains(manifest.ProviderTypes, "gcp") {
 		sb.WriteString("  labels        = data.ns_workspace.this.gcp_labels\n")
 	}
+	if slices.Contains(manifest.ProviderTypes, "azure") {
+		sb.WriteString("  azure_tags    = data.ns_workspace.this.azure_tags\n")
+	}
 	if manifest.Platform == "k8s" {
 		sb.WriteString("  k8s_labels    = data.ns_workspace.this.k8s_labels\n")
 	}
