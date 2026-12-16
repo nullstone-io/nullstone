@@ -200,7 +200,7 @@ func (m *moduleSurvey) Ask(cfg api.Config, defaults *types.ModuleManifest) (*typ
 			Validate: survey.Required,
 			Prompt: &survey.Input{
 				Message: "Platform:",
-				Help:    "The platform that the module targets. (e.g. ecs:fargate, eks, lambda:container, postgres:rds)",
+				Help:    "The platform that the module targets. (e.g. ecs:fargate, k8s, lambda:container, postgres:rds)",
 				Default: curPlatform,
 			},
 		},

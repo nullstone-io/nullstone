@@ -1,3 +1,6 @@
+# 0.0.216 (Dec 16, 2026)
+* `nullstone modules generate` no longer writes the deprecated `data.ns_workspace.this.tags`. The generated `nullstone.tf` now uses `aws_tags` for AWS, `gcp_labels` for GCP, and `k8s_labels` when the platform is `k8s`. These attributes need version 0.11.0 or later of the `ns` provider.
+
 # 0.0.215 (Dec 14, 2026)
 * `nullstone modules publish` and `nullstone workspaces select` are faster for modules with many versions. To find a module version, the CLI now lists versions without their manifests, then fetches only the version it needs.
 
