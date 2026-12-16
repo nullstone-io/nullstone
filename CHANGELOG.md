@@ -1,6 +1,7 @@
 # 0.0.216 (Dec 16, 2026)
 * `nullstone modules generate` no longer writes the deprecated `data.ns_workspace.this.tags`. The generated `nullstone.tf` now uses `aws_tags` for AWS, `gcp_labels` for GCP, `azure_tags` for Azure, and `k8s_labels` when the platform is `k8s`. These attributes need version 0.11.0 or later of the `ns` provider (0.11.1 for `azure_tags`).
 * `nullstone modules generate` now offers `azure` as a provider type.
+* `nullstone iac test` now reports a change when a block moves to a different module that has the same version number, for example `nullstone/a` 0.1.0 to `nullstone/b` 0.1.0. Before, it compared only the versions and reported no module change.
 * `nullstone apply --version=<app-version>` rolls out an app artifact version in the same apply (application blocks only). The run records the deploy without a build or a separate deploy, so an infrastructure change and a new image land together, for example a task definition change that needs an image built for a different CPU architecture.
 
 # 0.0.215 (Dec 14, 2026)

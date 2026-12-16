@@ -17,7 +17,7 @@ require (
 	github.com/mark3labs/mcp-go v0.55.1
 	github.com/mitchellh/colorstring v0.0.0-20190213212951-d06e56a500db
 	github.com/nullstone-io/deployment-sdk v0.0.0-20261214142740-1b6edfabf52c
-	github.com/nullstone-io/iac v0.0.0-20261125223052-9e3d1a090b93
+	github.com/nullstone-io/iac v0.0.0-20261216142157-2d9c8415d99c
 	github.com/nullstone-io/module v0.3.1
 	github.com/ryanuber/columnize v2.1.2+incompatible
 	github.com/stretchr/testify v1.12.1
