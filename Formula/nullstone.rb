@@ -5,21 +5,21 @@
 class Nullstone < Formula
   desc "An internal developer platform running on your cloud"
   homepage "https://nullstone.io"
-  version "0.0.215"
+  version "0.0.216"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.intel?
-      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.215/nullstone_0.0.215_darwin_amd64.tar.gz"
-      sha256 "1603970eea9ae070731e6731b743ae853c0446e36bd286525be9722c3bd82102"
+      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.216/nullstone_0.0.216_darwin_amd64.tar.gz"
+      sha256 "623bd2ccb4aef389d9e6f62ed3409d7168179e5ef56b2e133293ae231f12cba8"
 
       define_method(:install) do
         bin.install "nullstone"
       end
     end
     if Hardware::CPU.arm?
-      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.215/nullstone_0.0.215_darwin_arm64.tar.gz"
-      sha256 "491cb291a4504e33fee8df2b68d2d55e7505f3bb99d08882fc825a1e570f558a"
+      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.216/nullstone_0.0.216_darwin_arm64.tar.gz"
+      sha256 "a8758d372547124b00c8e5e9e9c67dd1d8ca104d41c7604ddbca062eb8820979"
 
       define_method(:install) do
         bin.install "nullstone"
@@ -29,15 +29,15 @@ class Nullstone < Formula
 
   on_linux do
     if Hardware::CPU.intel? && Hardware::CPU.is_64_bit?
-      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.215/nullstone_0.0.215_linux_amd64.tar.gz"
-      sha256 "d1451de8f4611d9c830233b2342c35e2f17ec379a81da84f393bb204f2f245a2"
+      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.216/nullstone_0.0.216_linux_amd64.tar.gz"
+      sha256 "d3a181779c1ef344753449065337b0fea65c832524e7efe867940e337805b52f"
       define_method(:install) do
         bin.install "nullstone"
       end
     end
     if Hardware::CPU.arm? && Hardware::CPU.is_64_bit?
-      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.215/nullstone_0.0.215_linux_arm64.tar.gz"
-      sha256 "8d7cdc2789eaee1fae5d0455e0e7e8e775bb4fc729f748afd1910e49ce3accdb"
+      url "https://github.com/nullstone-io/nullstone/releases/download/v0.0.216/nullstone_0.0.216_linux_arm64.tar.gz"
+      sha256 "0aaf891cd2450619a9be3af842371455f798261c9a3985299bffb80b980fed4c"
       define_method(:install) do
         bin.install "nullstone"
       end
