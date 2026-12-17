@@ -1,3 +1,7 @@
+# 0.0.217 (Dec 17, 2026)
+* `nullstone envs new` now creates environments that use a Cloudflare account. Cloudflare accounts are global, so `--region` and `--zone` are not used.
+* `nullstone modules generate` now offers `cloudflare` as a provider type.
+
 # 0.0.216 (Dec 16, 2026)
 * `nullstone modules generate` no longer writes the deprecated `data.ns_workspace.this.tags`. The generated `nullstone.tf` now uses `aws_tags` for AWS, `gcp_labels` for GCP, `azure_tags` for Azure, and `k8s_labels` when the platform is `k8s`. These attributes need version 0.11.0 or later of the `ns` provider (0.11.1 for `azure_tags`).
 * `nullstone modules generate` now offers `azure` as a provider type.
