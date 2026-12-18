@@ -577,8 +577,8 @@ gopkg.in/evanphx/json-patch.v4 v4.13.0 h1:czT3CmqEaQ1aanPc5SdlgQrrEIb8w/wwCvWWnf
 gopkg.in/evanphx/json-patch.v4 v4.13.0/go.mod h1:p8EYWUEYMpynmqDbY58zCKCFZw8pRWMG4EsWvDvM72M=
 gopkg.in/inf.v0 v0.9.1 h1:73M5CoZyi3ZLMOyDlQh031Cx6N9NDJ2Vvfl76EDAgDc=
 gopkg.in/inf.v0 v0.9.1/go.mod h1:cWUDdTG/fYaXco+Dcufb5Vnc6Gp2YChqWtbxRZE0mXw=
-gopkg.in/nullstone-io/go-api-client.v0 v0.0.0-20261214190914-e0962b9722ab h1:AzEz+h6bAwVhphlyHhL5gLdxKggBXVxs+Yu3U5Cf6Rs=
-gopkg.in/nullstone-io/go-api-client.v0 v0.0.0-20261214190914-e0962b9722ab/go.mod h1:2h7ZAlYxiJMSfQzNiIvaoUPpOYbDZ2Bd8lXp7M4TYck=
+gopkg.in/nullstone-io/go-api-client.v0 v0.0.0-20261218181446-4c43c7344997 h1:vMUYYbk275oBeQ9V43jcd7BaRnEgbKSsmwJ8b+Wve8k=
+gopkg.in/nullstone-io/go-api-client.v0 v0.0.0-20261218181446-4c43c7344997/go.mod h1:2h7ZAlYxiJMSfQzNiIvaoUPpOYbDZ2Bd8lXp7M4TYck=
 gopkg.in/warnings.v0 v0.1.2 h1:wFXVbFY8DY5/xOe1ECiWdKCzZlxgshcYVNkBHstARME=
 gopkg.in/warnings.v0 v0.1.2/go.mod h1:jksf8JmL6Qr/oQM2OXTHunEvvTAsrWBLb6OOjuVWRNI=
 gopkg.in/yaml.v2 v2.2.2/go.mod h1:hI93XBmqTisBFMUTm0b8Fm+jr3Dg1NNxqwp+5A1VGuI=
