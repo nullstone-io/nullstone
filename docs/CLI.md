@@ -211,7 +211,7 @@ $ nullstone envs new --name=<name> --stack=<stack> [--provider=<provider>] [--pr
 | `--stack` | Name of the stack to use for this operation | required |
 | `--preview` | Use this flag to create a preview environment. If not set, a standard environment will be created. |  |
 | `--provider` | Select the name of the provider to use for this environment. When creating a preview environment, this parameter will not be used. |  |
-| `--region` | Select which region to launch infrastructure for this environment. Defaults to us-east-1 for AWS and us-east1 for GCP. |  |
+| `--region` | Select which region to launch infrastructure for this environment. Defaults to us-east-1 for AWS and us-east1 for GCP. Not used for Cloudflare. |  |
 | `--zone` | For GCP, select the zone to launch infrastructure for this environment. Defaults to us-east1b |  |
 | `--description` | Describe what this environment is for. |  |
 | `--tag` | Set a tag on the environment in the form KEY=VALUE.		Can be specified multiple times. An empty value (--tag claim=) sets the tag to an empty		string, which is not the same as removing it -- use --remove-tag for that. |  |

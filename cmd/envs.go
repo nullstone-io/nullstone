@@ -154,7 +154,7 @@ var EnvsNew = &cli.Command{
 		},
 		&cli.StringFlag{
 			Name:  "region",
-			Usage: fmt.Sprintf("Select which region to launch infrastructure for this environment. Defaults to %s for AWS and %s for GCP.", awsDefaultRegion, gcpDefaultRegion),
+			Usage: fmt.Sprintf("Select which region to launch infrastructure for this environment. Defaults to %s for AWS and %s for GCP. Not used for Cloudflare.", awsDefaultRegion, gcpDefaultRegion),
 		},
 		&cli.StringFlag{
 			Name:  "zone",
@@ -342,6 +342,9 @@ func createPipelineEnv(client api.Client, stackId int64, input *types.Environmen
 			pc.Gcp.Region = gcpDefaultRegion
 			pc.Gcp.Zone = gcpDefaultZone
 		}
+	case types.ProviderCloudflare:
+		// Cloudflare accounts are global, so there is no region
+		pc.Cloudflare = &types.CloudflareProviderConfig{ProviderName: provider.Name}
 	default:
 		return fmt.Errorf("CLI does not support provider type %q yet", provider.ProviderType)
 	}
