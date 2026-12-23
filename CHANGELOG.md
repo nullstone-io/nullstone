@@ -1,3 +1,6 @@
+# 0.0.218 (Dec 23, 2026)
+* `nullstone iac test` no longer reports a change for an environment variable that already points at the same secret. It reports a change only when the secret reference itself differs.
+
 # 0.0.217 (Dec 17, 2026)
 * `nullstone envs new` now creates environments that use a Cloudflare account. Cloudflare accounts are global, so `--region` and `--zone` are not used.
 * `nullstone modules generate` now offers `cloudflare` as a provider type.

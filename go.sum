@@ -376,8 +376,8 @@ github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822 h1:C3w9PqII01/Oq
 github.com/munnerz/goautoneg v0.0.0-20191010083416-a7dc8b61c822/go.mod h1:+n7T8mK8HuQTcFwEeznm/DIxMOiR9yIdICNftLE1DvQ=
 github.com/nullstone-io/deployment-sdk v0.0.0-20261214142740-1b6edfabf52c h1:EpIj2d+dqElvYIoQFJGcpLKkUltxj0IGU5BpoVliUt0=
 github.com/nullstone-io/deployment-sdk v0.0.0-20261214142740-1b6edfabf52c/go.mod h1:qiW4nXXK4otyGw/70gAFPj/kdr4nMFl1JnpwebC+LE4=
-github.com/nullstone-io/iac v0.0.0-20261216142157-2d9c8415d99c h1:aB8jM/nPTRSqV9mkdIZphIDAQCgaTxYtkx8w9OoT3EY=
-github.com/nullstone-io/iac v0.0.0-20261216142157-2d9c8415d99c/go.mod h1:HxM4Xls3G0lJBApvDIgHZWNsW7GK/KWK+89pia8Ku3k=
+github.com/nullstone-io/iac v0.0.0-20261223194816-bef602d7e59b h1:SoMHFE3a+jchgZGTVDIYMfR0yUL24xefwU0uD86c0RM=
+github.com/nullstone-io/iac v0.0.0-20261223194816-bef602d7e59b/go.mod h1:HxM4Xls3G0lJBApvDIgHZWNsW7GK/KWK+89pia8Ku3k=
 github.com/nullstone-io/module v0.3.1 h1:w65+1+1HfGSoUwNj3V+j4IuN/GOeuR1AKJqEoLPCVgQ=
 github.com/nullstone-io/module v0.3.1/go.mod h1:ZvBpQ0kXbgPD3NMnABRHGI+fM0VjpuMbS/ZzZrHOxVI=
 github.com/onsi/ginkgo/v2 v2.28.1 h1:S4hj+HbZp40fNKuLUQOYLDgZLwNUVn19N3Atb98NCyI=
