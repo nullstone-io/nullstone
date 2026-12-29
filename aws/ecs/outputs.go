@@ -26,9 +26,9 @@ type Outputs struct {
 
 func (o *Outputs) InitializeCreds(source outputs.RetrieverSource, ws *nstypes.Workspace) {
 	credsFactory := creds.NewProviderFactory(source, ws.StackId, ws.BlockId, ws.EnvId)
-	o.Runner.RemoteProvider = credsFactory("adminer", "deployer")
-	o.Remoter.RemoteProvider = credsFactory("adminer", "deployer")
-	o.Statuser.RemoteProvider = credsFactory("adminer", "deployer")
+	o.Runner.RemoteProvider = credsFactory(nstypes.AutomationPurposeRun, "adminer", "deployer")
+	o.Remoter.RemoteProvider = credsFactory(nstypes.AutomationPurposeExecRemote, "adminer", "deployer")
+	o.Statuser.RemoteProvider = credsFactory(nstypes.AutomationPurposeViewStatus, "adminer", "deployer")
 }
 
 func (o *Outputs) ClusterArn() string {
@@ -73,8 +73,8 @@ type NetworkOutputs struct {
 }
 
 // SdkOutputs maps these outputs onto the deployment-sdk's ECS outputs so the CLI can reuse its
-// status logic. The SDK's deployer identity is this CLI's statuser identity, so credentials keep
-// the "adminer" purpose the CLI already uses for status calls.
+// status logic. The SDK's deployer identity is this CLI's statuser identity, so the SDK's status
+// calls request credentials with the view-status purpose.
 func (o *Outputs) SdkOutputs() sdkecs.Outputs {
 	return sdkecs.Outputs{
 		Region:            o.Region,
