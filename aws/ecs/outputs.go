@@ -26,9 +26,9 @@ type Outputs struct {
 
 func (o *Outputs) InitializeCreds(source outputs.RetrieverSource, ws *nstypes.Workspace) {
 	credsFactory := creds.NewProviderFactory(source, ws.StackId, ws.BlockId, ws.EnvId)
-	o.Runner.RemoteProvider = credsFactory(nstypes.AutomationPurposeRun, "deployer")
-	o.Remoter.RemoteProvider = credsFactory(nstypes.AutomationPurposeExecRemote, "deployer")
-	o.Statuser.RemoteProvider = credsFactory(nstypes.AutomationPurposeViewStatus, "deployer")
+	o.Runner.RemoteProvider = credsFactory(nstypes.AutomationPurposeRun, "adminer", "deployer")
+	o.Remoter.RemoteProvider = credsFactory(nstypes.AutomationPurposeExecRemote, "adminer", "deployer")
+	o.Statuser.RemoteProvider = credsFactory(nstypes.AutomationPurposeViewStatus, "adminer", "deployer")
 }
 
 func (o *Outputs) ClusterArn() string {

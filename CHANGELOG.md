@@ -1,5 +1,5 @@
 # 0.0.219 (Dec 29, 2026)
-* `nullstone run`, `nullstone exec`, `nullstone ssh` and `nullstone status` on an ECS or Fargate app now state the correct purpose (`run`, `exec-remote`, `view-status`) when they request credentials. Before, all three sent `adminer`, which is not a purpose. The credentials they receive are the same.
+* `nullstone run`, `nullstone exec`, `nullstone ssh` and `nullstone status` on an ECS or Fargate app now state the correct purpose (`run`, `exec-remote`, `view-status`) when they request credentials. Before, all three sent `adminer`, which is not a purpose. They also ask for the app module's `adminer` identity first and fall back to `deployer`, so a module can provide either.
 
 # 0.0.218 (Dec 23, 2026)
 * `nullstone iac test` no longer reports a change for an environment variable that already points at the same secret. It reports a change only when the secret reference itself differs.
